@@ -1,0 +1,165 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Multi-Theme Design System - Three distinct themes with different layouts, fonts, and colors */
+
+@layer base {
+  /* Theme 1: Minimalist Light Theme */
+  :root[data-theme="theme1"] {
+    --background: 0 0% 98%;
+    --foreground: 240 10% 12%;
+    
+    --card: 0 0% 100%;
+    --card-foreground: 240 10% 12%;
+    
+    --primary: 240 6% 20%;
+    --primary-foreground: 0 0% 98%;
+    
+    --secondary: 240 4% 95%;
+    --secondary-foreground: 240 6% 25%;
+    
+    --muted: 240 4% 95%;
+    --muted-foreground: 240 4% 45%;
+    
+    --accent: 240 4% 92%;
+    --accent-foreground: 240 6% 25%;
+    
+    --border: 240 6% 90%;
+    --input: 240 6% 90%;
+    --ring: 240 6% 20%;
+    
+    --radius: 0.5rem;
+    --font-family: 'Inter';
+    --layout-type: 'minimal';
+  }
+
+  /* Theme 2: Dark Sidebar Theme */
+  :root[data-theme="theme2"] {
+    --background: 240 10% 8%;
+    --foreground: 0 0% 95%;
+    
+    --card: 240 10% 12%;
+    --card-foreground: 0 0% 95%;
+    
+    --primary: 45 93% 58%;
+    --primary-foreground: 240 10% 8%;
+    
+    --secondary: 240 10% 16%;
+    --secondary-foreground: 0 0% 95%;
+    
+    --muted: 240 10% 16%;
+    --muted-foreground: 240 5% 65%;
+    
+    --accent: 240 10% 20%;
+    --accent-foreground: 0 0% 95%;
+    
+    --border: 240 10% 20%;
+    --input: 240 10% 20%;
+    --ring: 45 93% 58%;
+    
+    --radius: 0.75rem;
+    --font-family: 'Playfair Display';
+    --layout-type: 'sidebar';
+  }
+
+  /* Theme 3: Colorful Grid Theme */
+  :root[data-theme="theme3"] {
+    --background: 330 100% 98%;
+    --foreground: 260 30% 20%;
+    
+    --card: 0 0% 100%;
+    --card-foreground: 260 30% 20%;
+    
+    --primary: 280 100% 60%;
+    --primary-foreground: 0 0% 100%;
+    
+    --secondary: 200 100% 85%;
+    --secondary-foreground: 260 30% 20%;
+    
+    --muted: 320 50% 95%;
+    --muted-foreground: 260 15% 40%;
+    
+    --accent: 60 100% 75%;
+    --accent-foreground: 260 30% 20%;
+    
+    --border: 320 30% 85%;
+    --input: 320 30% 90%;
+    --ring: 280 100% 60%;
+    
+    --radius: 1rem;
+    --font-family: 'Pacifico';
+    --layout-type: 'grid';
+  }
+
+  /* Base styles */
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground transition-all duration-500 ease-in-out;
+    font-family: var(--font-family), system-ui, sans-serif;
+  }
+  
+  /* Theme-specific layouts */
+  .layout-minimal {
+    @apply max-w-4xl mx-auto px-4 md:px-6;
+  }
+  
+  .layout-sidebar {
+    @apply flex min-h-screen;
+  }
+  
+  .layout-grid {
+    @apply container mx-auto px-4;
+  }
+  
+  /* Mobile-first responsive utilities */
+  .container {
+    @apply w-full mx-auto px-4 sm:px-6 lg:px-8;
+    max-width: 1200px;
+  }
+  
+  /* Custom animations */
+  .theme-transition {
+    @apply transition-all duration-500 ease-in-out;
+  }
+  
+  .fade-in {
+    @apply animate-in fade-in-0 duration-500;
+  }
+  
+  .slide-in-left {
+    @apply animate-in slide-in-from-left-4 duration-500;
+  }
+  
+  .scale-in {
+    @apply animate-in zoom-in-95 duration-300;
+  }
+  
+  /* Text truncation utilities */
+  .line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  
+  .line-clamp-3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  
+  /* Smooth scrolling */
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  /* Focus styles for accessibility */
+  .focus-visible:focus {
+    @apply outline-2 outline-offset-2 outline-primary;
+  }
+}
